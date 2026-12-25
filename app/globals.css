@@ -24,10 +24,13 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
   margin: 0;
+  max-width: 100%;
+  overflow-x: hidden;
   background:
     radial-gradient(circle at 85% 8%, rgba(255, 200, 61, 0.2), transparent 18rem),
     radial-gradient(circle at 10% 38%, rgba(199, 182, 255, 0.14), transparent 20rem),
@@ -770,6 +773,7 @@ a {
 
 .project-tags {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 30px;
 }
@@ -1421,6 +1425,18 @@ footer {
 }
 
 @media (max-width: 620px) {
+  html,
+  body,
+  .portfolio {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  img,
+  svg {
+    max-width: 100%;
+  }
+
   .section-shell,
   .nav {
     width: min(100% - 32px, 1120px);
@@ -1429,6 +1445,7 @@ footer {
   .nav {
     width: calc(100% - 24px);
     height: 60px;
+    position: relative;
     grid-template-columns: 44px 1fr 44px 44px;
     gap: 8px;
     padding: 7px 8px;
@@ -1437,8 +1454,9 @@ footer {
   .nav-links {
     position: absolute;
     top: 68px;
-    right: 12px;
-    left: 12px;
+    right: 0;
+    left: 0;
+    width: 100%;
     display: grid;
     gap: 4px;
     visibility: hidden;
@@ -1505,13 +1523,16 @@ footer {
   .hero {
     min-height: auto;
     padding-top: 48px;
+    gap: 20px;
   }
 
   .hero h1 {
-    font-size: clamp(48px, 15vw, 68px);
+    font-size: clamp(42px, 13vw, 58px);
+    line-height: 0.96;
   }
 
   .hero-bio {
+    margin: 22px 0;
     font-size: 16px;
   }
 
@@ -1530,6 +1551,11 @@ footer {
   .portrait-card {
     width: 270px;
     height: 350px;
+  }
+
+  .portrait-image {
+    width: 218px;
+    height: 218px;
   }
 
   .portrait-letter {
@@ -1561,11 +1587,26 @@ footer {
   }
 
   .skills-card {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .skill {
-    min-height: 125px;
+    min-width: 0;
+    min-height: 150px;
+    padding: 16px 12px;
+  }
+
+  .skill-main {
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .skill strong {
+    max-width: 100%;
+    font-size: 17px;
+    overflow-wrap: anywhere;
   }
 
   .project-preview {
@@ -1590,6 +1631,18 @@ footer {
 
   .project-info {
     padding: 36px 28px;
+  }
+
+  .projects-grid .project-card {
+    min-height: 0;
+  }
+
+  .projects-grid .project-info h2 {
+    font-size: 34px;
+  }
+
+  .project-tags {
+    flex-wrap: wrap;
   }
 
   .stats {
